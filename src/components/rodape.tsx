@@ -12,7 +12,7 @@ export function Rodape() {
           <Redes />
         </div>
         <p>
-          {contato.rua}<br />{contato.cidade}<br />
+          {contato.rua}<br />{contato.cidade}, {contato.cep}<br />
           <a href={`mailto:${contato.email}`}>{contato.email}</a><br />
           <a href={`tel:${contato.tel}`}>{contato.telefone}</a>
         </p>

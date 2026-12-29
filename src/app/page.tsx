@@ -30,6 +30,7 @@ export default function Inicio() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />
       <section className="abertura">
         <h1>Transformando vidas com a música</h1>
+        <p className="dica" aria-hidden="true">Deslize para ver os 7 cursos →</p>
         <Barras />
       </section>
       <section className="manifesto">
@@ -58,8 +59,10 @@ export default function Inicio() {
       </section>
       <section className="patrocinio">
         <h2>Quem patrocina</h2>
-        <img src="/img/sew-eurodrive.png" alt="SEW Eurodrive Brasil" width={192} height={129} loading="lazy" />
-        <img src="/img/mann-hummel.png" alt="Mann+Hummel" width={400} height={145} loading="lazy" />
+        <div>
+          <img src="/img/sew-eurodrive.png" alt="SEW Eurodrive Brasil" width={192} height={129} loading="lazy" />
+          <img src="/img/mann-hummel.png" alt="Mann+Hummel" width={400} height={145} loading="lazy" />
+        </div>
       </section>
     </>
   )
