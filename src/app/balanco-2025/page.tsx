@@ -1,0 +1,6 @@
+import { redirect } from 'next/navigation'
+
+// Endereco do site antigo
+export default function Antigo() {
+  redirect('/transparencia/')
+}

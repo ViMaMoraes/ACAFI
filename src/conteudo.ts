@@ -1,4 +1,21 @@
-// Todo o conteudo que muda no dia a dia fica aqui. Depois de editar: node build.mjs
+// Todo o conteudo que muda no dia a dia fica aqui. O site se atualiza sozinho no npm run dev.
+
+export type Curso = {
+  id: string
+  nucleo: 'vocal' | 'instrumental'
+  nome: string
+  de: number
+  ate: number | null
+  idade: string
+  foto: string
+  foco: number
+  altura: number
+  alt: string
+  texto: string
+}
+export type Evento = { data: string; nome: string; local: string }
+
+export const site = 'https://cameratafilarmonica.org'
 
 export const contato = {
   email: 'contato@cameratafilarmonica.org',
@@ -18,17 +35,17 @@ export const contato = {
     ['Domingo', 'Fechado'],
   ],
   // Mesmos horarios para o aviso "aberto agora": domingo a sabado, [abre, fecha]
-  semana: [null, [14, 22], [9, 22], [14, 22], [14, 22], [14, 22], [9, 12]],
+  semana: <([number, number] | null)[]>[null, [14, 22], [9, 22], [14, 22], [14, 22], [14, 22], [9, 12]],
 }
 
 // Datas no formato AAAA-MM-DD. Evento que ja passou muda de texto sozinho.
-export const eventos = [
+export const eventos: Evento[] = [
   { data: '2026-10-31', nome: 'Sound of the Rings', local: 'Teatro CIAEI, Indaiatuba - SP' },
 ]
 
 // de/ate = idades; ate: null significa "em diante"
 // foco e altura (em %) controlam a barra do curso na abertura do site
-export const cursos = [
+export const cursos: Curso[] = [
   { id: 'musicalizacao', foco: 46, altura: 58, nucleo: 'vocal', nome: 'Musicalização Infantil', de: 3, ate: 6, idade: '3 a 6 anos', foto: 'musicalizacao', alt: 'Crianças sentadas em roda com a professora em um tapete colorido',
     texto: 'Atividades lúdicas para iniciação musical, estimulando percepções motoras e rítmicas através de instrumentos Orff.' },
   { id: 'cantares-infantil', foco: 63, altura: 92, nucleo: 'vocal', nome: 'Coro Cantares Infantil', de: 7, ate: 17, idade: '7 a 11 anos na sede, 7 a 17 anos nas EMEBs', foto: 'cantares-infantil', alt: 'Coro infantil cantando com gestos em uma biblioteca',
@@ -93,11 +110,20 @@ const paginas = [
   'eb0c1c5f03434f7eb409f709f30dddbd',
   '57b5add02b3349088b5a7727e7ff3c2e',
 ].map(p => base + p)
-export const balanco = [
+export const balanco = ([
   ['Carta de responsabilidade da administração', 1, 1],
   ['Balancete', 2, 4],
   ['Balanço patrimonial', 5, 6],
   ['Demonstração do resultado do exercício', 7, 8],
   ['Demonstração das mutações do patrimônio líquido', 9, 9],
   ['Notas explicativas', 10, 16],
-].map(([nome, a, b]) => ({ nome, paginas: paginas.slice(a - 1, b).map((url, i) => [a + i, url]) }))
+] as [string, number, number][]).map(([nome, a, b]) => ({ nome, paginas: paginas.slice(a - 1, b).map((url, i) => ({ numero: a + i, url })) }))
+
+export const menu = [
+  { href: '/quem-somos/', nome: 'Quem somos' },
+  { href: '/cursos/', nome: 'Cursos' },
+  { href: '/contato/', nome: 'Contato' },
+  { href: '/transparencia/', nome: 'Transparência' },
+]
+
+export const email = (assunto: string) => `mailto:${contato.email}?subject=${encodeURIComponent(assunto)}`
