@@ -16,6 +16,10 @@ npm run dev
 - `src/components/`: as partes interativas.
 - `public/img/`: as fotos, cada uma em duas larguras (`nome-900.webp` e `nome-1800.webp`).
 
+## Publicar na Cloudflare
+
+A configuração está em `wrangler.jsonc`. Ao importar o repositório: comando de build `npm run build`, comando de deploy `npx wrangler deploy`. No Pages, a pasta de saída é `out`. Os redirecionamentos dos endereços antigos ficam em `public/_redirects`.
+
 ## Pendências antes de publicar
 
 - Balanço 2025: os links ainda apontam para os arquivos do construtor antigo e param de funcionar se aquele plano for cancelado. Revisem os dados pessoais do documento antes de gerar o PDF.
