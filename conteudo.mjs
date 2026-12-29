@@ -17,6 +17,8 @@ export const contato = {
     ['Sábado', '9h às 12h'],
     ['Domingo', 'Fechado'],
   ],
+  // Mesmos horarios para o aviso "aberto agora": domingo a sabado, [abre, fecha]
+  semana: [null, [14, 22], [9, 22], [14, 22], [14, 22], [14, 22], [9, 12]],
 }
 
 // Datas no formato AAAA-MM-DD. Evento que ja passou muda de texto sozinho.
@@ -25,20 +27,21 @@ export const eventos = [
 ]
 
 // de/ate = idades; ate: null significa "em diante"
+// foco e altura (em %) controlam a barra do curso na abertura do site
 export const cursos = [
-  { id: 'musicalizacao', nucleo: 'vocal', nome: 'Musicalização Infantil', de: 3, ate: 6, idade: '3 a 6 anos', foto: 'musicalizacao', alt: 'Crianças sentadas em roda com a professora em um tapete colorido',
+  { id: 'musicalizacao', foco: 46, altura: 58, nucleo: 'vocal', nome: 'Musicalização Infantil', de: 3, ate: 6, idade: '3 a 6 anos', foto: 'musicalizacao', alt: 'Crianças sentadas em roda com a professora em um tapete colorido',
     texto: 'Atividades lúdicas para iniciação musical, estimulando percepções motoras e rítmicas através de instrumentos Orff.' },
-  { id: 'cantares-infantil', nucleo: 'vocal', nome: 'Coro Cantares Infantil', de: 7, ate: 11, idade: '7 a 11 anos na sede, 7 a 17 anos nas EMEBs', foto: 'cantares-infantil', alt: 'Coro infantil cantando com gestos em uma biblioteca',
+  { id: 'cantares-infantil', foco: 63, altura: 92, nucleo: 'vocal', nome: 'Coro Cantares Infantil', de: 7, ate: 17, idade: '7 a 11 anos na sede, 7 a 17 anos nas EMEBs', foto: 'cantares-infantil', alt: 'Coro infantil cantando com gestos em uma biblioteca',
     texto: 'Um espaço para aprimorar habilidades técnicas vocais, explorar repertórios musicais e desenvolver a performance artística através da prática de canto coral.' },
-  { id: 'cantares-juvenil', nucleo: 'vocal', nome: 'Coro Cantares Juvenil', de: 12, ate: 17, idade: '12 a 17 anos', foto: 'cantares-juvenil', alt: 'Jovens cantoras no palco, à frente da orquestra',
+  { id: 'cantares-juvenil', foco: 52, altura: 70, nucleo: 'vocal', nome: 'Coro Cantares Juvenil', de: 12, ate: 17, idade: '12 a 17 anos', foto: 'cantares-juvenil', alt: 'Jovens cantoras no palco, à frente da orquestra',
     texto: 'Aprimoramento da técnica vocal e da musicalidade, buscando promover a socialização, o trabalho em equipe, a disciplina e a apreciação pela música.' },
-  { id: 'cantares-adulto', nucleo: 'vocal', nome: 'Coro Cantares Adulto', de: 18, ate: null, idade: 'A partir de 18 anos', foto: 'cantares-adulto', alt: 'Coro adulto se apresentando para o público em uma igreja',
+  { id: 'cantares-adulto', foco: 50, altura: 48, nucleo: 'vocal', nome: 'Coro Cantares Adulto', de: 18, ate: null, idade: 'A partir de 18 anos', foto: 'cantares-adulto', alt: 'Coro adulto se apresentando para o público em uma igreja',
     texto: 'Espaço para aprimoramento técnico e exploração de repertórios diversos, com temporada própria de concertos e integração com os demais grupos de referência da ACAFI.' },
-  { id: 'aprendiz-comunidade', nucleo: 'instrumental', nome: 'Camerata Aprendiz e Camerata Comunidade', de: 7, ate: 17, idade: '7 a 17 anos', foto: 'violoncelos', alt: 'Crianças e adolescentes tocando violoncelo em uma biblioteca',
+  { id: 'aprendiz-comunidade', foco: 62, altura: 84, nucleo: 'instrumental', nome: 'Camerata Aprendiz e Camerata Comunidade', de: 7, ate: 17, idade: '7 a 17 anos', foto: 'violoncelos', alt: 'Crianças e adolescentes tocando violoncelo em uma biblioteca',
     texto: 'Aulas de cordas friccionadas, sopros e percussão (sopros e percussão apenas na sede) para crianças e adolescentes, sem necessidade de conhecimento prévio ou instrumento próprio, desenvolvendo técnicas específicas dos instrumentos e preparando para possíveis carreiras no universo musical.' },
-  { id: 'camerata-livre', nucleo: 'instrumental', nome: 'Camerata Livre', de: 18, ate: null, idade: 'A partir de 18 anos', foto: 'camerata-livre', alt: 'Adultos tocando violino em apresentação',
+  { id: 'camerata-livre', foco: 52, altura: 64, nucleo: 'instrumental', nome: 'Camerata Livre', de: 18, ate: null, idade: 'A partir de 18 anos', foto: 'camerata-livre', alt: 'Adultos tocando violino em apresentação',
     texto: 'Um espaço pioneiro no ensino de cordas friccionadas para adultos sem conhecimento prévio ou instrumento próprio, desenvolvendo habilidades técnicas e abrindo novas portas de conhecimento e possibilidades.' },
-  { id: 'orquestra-guarany', nucleo: 'instrumental', nome: 'Orquestra Guarany', de: 16, ate: null, idade: 'A partir de 16 anos', foto: 'sala-concerto', alt: 'Orquestra em pé no palco de uma grande sala de concertos, diante do público',
+  { id: 'orquestra-guarany', foco: 50, altura: 76, nucleo: 'instrumental', nome: 'Orquestra Guarany', de: 16, ate: null, idade: 'A partir de 16 anos', foto: 'sala-concerto', alt: 'Orquestra em pé no palco de uma grande sala de concertos, diante do público',
     texto: 'Orquestra sinfônica comunitária formada por músicos de diferentes níveis, realizando repertórios desafiadores e temporada própria de concertos.' },
 ]
 
@@ -57,6 +60,16 @@ export const valores = [
   ['Sustentabilidade cultural', 'Atuar de forma a preservar e fomentar a cultura local e nacional, promovendo a música de concerto e outras manifestações culturais como parte de um legado sustentável para as futuras gerações.'],
   ['Colaboração e parcerias', 'Fortalecer alianças com instituições públicas, privadas e com a comunidade, acreditando que o trabalho conjunto potencializa os resultados e amplia o impacto social e cultural.'],
   ['Responsabilidade social', 'Desenvolver ações que promovam o bem-estar da comunidade, atuando com ética, transparência e respeito às pessoas e ao meio ambiente.'],
+]
+
+export const galeria = [
+  ['concerto-piano', 'Orquestra, piano e solistas em uma sala de concertos'],
+  ['trompete', 'Trompetista da orquestra durante um concerto'],
+  ['regente', 'Artista à frente da orquestra, vista de trás dos músicos'],
+  ['coro-infantil', 'Crianças do coro cantando lado a lado'],
+  ['contrabaixos', 'Naipe de contrabaixos e violoncelos'],
+  ['palco', 'Orquestra completa no palco, com cortina vermelha ao fundo'],
+  ['trompas', 'Quarteto de trompas em apresentação'],
 ]
 
 // Balanco 2025: as paginas ainda estao hospedadas no construtor antigo.
