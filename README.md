@@ -22,7 +22,7 @@ A configuração está em `wrangler.jsonc`. Ao importar o repositório: comando 
 
 ## Pendências antes de publicar
 
-- Balanço 2025: os links ainda apontam para os arquivos do construtor antigo e param de funcionar se aquele plano for cancelado. Revisem os dados pessoais do documento antes de gerar o PDF.
+- Balanço 2025: o botão de download está desativado até existir o PDF. Salve o arquivo em `public/balanco-2025.pdf` e troque `arquivo: null` em `src/conteudo.ts`. Revisem os dados pessoais do documento antes.
 - Apoio via IRPF: o botão abre um e-mail. Se existir uma página ou formulário próprio, troque o link em `src/components/simulador.tsx`.
 
 Fotos: Lillian Larangeira (marca d'água nas imagens). Fontes Funnel Display e Funnel Sans, licença SIL OFL.

@@ -33,12 +33,12 @@ export default function Inicio() {
         <Barras />
       </section>
       <section className="manifesto">
-        <p>
-          Somos uma associação sem fins lucrativos de Indaiatuba. Ensinamos música a partir dos 3 anos de idade, da primeira aula{' '}
-          <span className="mini"><Foto nome="violinos" alt="" sizes="300px" /></span> ao grande palco{' '}
-          <span className="mini"><Foto nome="sala-concerto" alt="" sizes="300px" /></span>
-        </p>
-        <Link className="botao" href="/quem-somos/">Conheça nossa história</Link>
+        <div>
+          <h2>Da primeira aula ao grande palco</h2>
+          <p>Somos uma associação sem fins lucrativos de Indaiatuba. Ensinamos música a partir dos 3 anos de idade, com cursos de canto e de instrumento para crianças, jovens e adultos.</p>
+          <Link className="botao" href="/quem-somos/">Conheça nossa história</Link>
+        </div>
+        <Foto nome="violinos" alt="Jovens violinistas tocando em um concerto da ACAFI" sizes="(max-width: 800px) 100vw, 60vw" />
       </section>
       <SeletorIdade />
       <Palco titulo="Uma orquestra indicada ao Grammy Latino">

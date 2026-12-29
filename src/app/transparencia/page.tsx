@@ -11,17 +11,20 @@ export const metadata: Metadata = {
 export default function Transparencia() {
   return (
     <>
-      <Intro titulo="Transparência"><p>Balanço 2025 e notas explicativas. Demonstrações contábeis encerradas em 31 de dezembro de 2025.</p></Intro>
-      <section className="documentos">
-        <ul>
-          {balanco.map(d => (
-            <li key={d.nome}>
-              <h2>{d.nome}</h2>
-              <p>{d.paginas.map(p => <a key={p.numero} href={p.url} aria-label={`${d.nome}, página ${p.numero}`}>{p.numero}</a>)}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="nota">Os números são as páginas do documento.</p>
+      <Intro titulo="Transparência"><p>Demonstrações contábeis da Associação, encerradas em 31 de dezembro de 2025.</p></Intro>
+      <section className="documento">
+        <div>
+          <h2>{balanco.titulo}</h2>
+          <p>{balanco.conteudo}</p>
+        </div>
+        {balanco.arquivo ? (
+          <a className="botao" href={balanco.arquivo} download>Baixar PDF completo</a>
+        ) : (
+          <div>
+            <button className="botao" type="button" disabled aria-describedby="aviso-pdf">Baixar PDF completo</button>
+            <p className="nota" id="aviso-pdf">Arquivo disponível em breve.</p>
+          </div>
+        )}
       </section>
     </>
   )

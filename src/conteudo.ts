@@ -89,35 +89,12 @@ export const galeria = [
   ['trompas', 'Quarteto de trompas em apresentação'],
 ]
 
-// Balanco 2025: as paginas ainda estao hospedadas no construtor antigo.
-// Antes de cancelar aquele plano, troque por um PDF em public/ (veja o README).
-const base = 'https://storage.googleapis.com/production-hostgator-brasil-v1-0-9/599/1984599/a80ZbG6R/'
-const paginas = [
-  'bd5b75e0bd3e418bb999a5b349e131c9',
-  '7816b27e75a843c2823b84dab10384f6',
-  '71873bf8aa7740df9bb1c4adaabe1ef5',
-  'e23f3a279f9c4af2b43af826c8bb89ca',
-  'dfcdeed470494757b22e8a72e75445f1',
-  'e92bcc64fb90428883d4dd14ff7be702',
-  '5313627e375845168a42d7067ecf9eff',
-  'af7297d4dba947b0917c76540a6b316d',
-  '7691039643af4bf3a7b85fdacafe8b14',
-  '0008c0493bf042dbaf17f5f01fb525be',
-  '61bfbd8de5674b028d358ef9484239c6',
-  'd0704db913224a11b50181f61b2b69f1',
-  'c9de5e0b31a74aca954d393abc423bc8',
-  '6feef53f17f44938b33e49b24a977357',
-  'eb0c1c5f03434f7eb409f709f30dddbd',
-  '57b5add02b3349088b5a7727e7ff3c2e',
-].map(p => base + p)
-export const balanco = ([
-  ['Carta de responsabilidade da administração', 1, 1],
-  ['Balancete', 2, 4],
-  ['Balanço patrimonial', 5, 6],
-  ['Demonstração do resultado do exercício', 7, 8],
-  ['Demonstração das mutações do patrimônio líquido', 9, 9],
-  ['Notas explicativas', 10, 16],
-] as [string, number, number][]).map(([nome, a, b]) => ({ nome, paginas: paginas.slice(a - 1, b).map((url, i) => ({ numero: a + i, url })) }))
+// Quando o PDF estiver pronto: salve em public/ e troque null por '/balanco-2025.pdf'
+export const balanco: { titulo: string; conteudo: string; arquivo: string | null } = {
+  titulo: 'Balanço 2025 e notas explicativas',
+  conteudo: 'Carta de responsabilidade da administração, balancete, balanço patrimonial, demonstração do resultado do exercício, demonstração das mutações do patrimônio líquido e notas explicativas.',
+  arquivo: null,
+}
 
 export const menu = [
   { href: '/quem-somos/', nome: 'Quem somos' },

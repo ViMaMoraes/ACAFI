@@ -28,7 +28,7 @@ export default function QuemSomos() {
       </section>
       <section className="valores">
         <h2>Valores</h2>
-        <div>{valores.map(([titulo, texto], i) => <details key={titulo} open={i === 0}><summary>{titulo}</summary><p>{texto}</p></details>)}</div>
+        <div>{valores.map(([titulo, texto], i) => <details key={titulo} name="valores" open={i === 0}><summary>{titulo}</summary><p>{texto}</p></details>)}</div>
       </section>
     </>
   )

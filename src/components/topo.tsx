@@ -32,11 +32,9 @@ export function Topo() {
       fechar()
       botao.current?.focus()
     }
-    document.body.style.overflow = 'hidden'
     addEventListener('keydown', tecla)
     tela.addEventListener('change', fechar)
     return () => {
-      document.body.style.overflow = ''
       removeEventListener('keydown', tecla)
       tela.removeEventListener('change', fechar)
     }
@@ -45,6 +43,8 @@ export function Topo() {
   const fechar = () => setAberto(false)
   return (
     <header className={`topo ${escondido && !aberto ? 'some' : ''}`}>
+      {/* Tocar fora fecha o menu sem abrir o que esta atras */}
+      {aberto && <div className="fora" onClick={fechar} />}
       <Link className="marca" href="/" aria-label="ACAFI, página inicial" onClick={fechar}><i className="logo" /></Link>
       <button ref={botao} className="abre-menu" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>
         {aberto ? 'Fechar' : 'Menu'}
