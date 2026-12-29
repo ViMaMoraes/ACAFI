@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { Foto } from '@/components/foto'
 import { Intro } from '@/components/partes'
 import { Trilho } from '@/components/trilho'
-import { historia, valores } from '@/conteudo'
+import { Valores } from '@/components/valores'
+import { historia } from '@/conteudo'
 
 export const metadata: Metadata = {
   title: 'Quem somos',
@@ -28,7 +29,7 @@ export default function QuemSomos() {
       </section>
       <section className="valores">
         <h2>Valores</h2>
-        <div>{valores.map(([titulo, texto], i) => <details key={titulo} name="valores" open={i === 0}><summary>{titulo}</summary><p>{texto}</p></details>)}</div>
+        <Valores />
       </section>
     </>
   )
